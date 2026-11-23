@@ -1,55 +1,80 @@
-# 📚 Hội Khuyến Học Việt Nam - Website Xã Hội Học Tập (Phiên bản 5.0)
+# Hội Khuyến Học Việt Nam – MEGA ULTRA 7.0
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Phiên%20bản-5.0-emerald?style=for-the-badge&logo=graduation-cap" alt="Version">
-  <img src="https://img.shields.io/badge/Trạng%20thái-Hoạt%20động-blue?style=for-the-badge" alt="Status">
-  <img src="https://img.shields.io/badge/Giấy%20phép-Phi%20lợi%20nhuận-orange?style=for-the-badge" alt="License">
-</p>
+Website tĩnh tiếng Việt được xây dựng bằng HTML, Tailwind CSS CDN, Font Awesome và JavaScript thuần.
 
-Website chính thức của **Hội Khuyến Học Việt Nam** – tổ chức xã hội phi lợi nhuận với sứ mệnh nâng cao dân trí, đào tạo nhân lực và xây dựng xã hội học tập trên toàn quốc. Dự án được thiết kế với giao diện **5.0** hiện đại, tối ưu hóa cho cả thiết bị di động (hỗ trợ lập trình và xem trực tiếp trên **Acode**, **Trebedit**) lẫn máy tính.
+## Tính năng
 
----
+- Giao diện responsive cho điện thoại, máy tính bảng và máy tính.
+- Khu vực giới thiệu, tin tức, học bổng, mô hình học tập và liên hệ.
+- 10 bài viết chuyên đề dự kiến từ ngày 24/11/2026 đến 31/12/2026.
+- Tìm kiếm, lọc chủ đề và sắp xếp bài viết.
+- Lưu bài viết yêu thích cục bộ trên trình duyệt (`localStorage`).
+- Chế độ sáng/tối, điều chỉnh cỡ chữ, thanh tiến trình đọc và nút lên đầu trang.
+- Chia sẻ bài viết bằng Web Share API (nếu trình duyệt hỗ trợ).
+- In trang / lưu thành PDF qua chức năng in của trình duyệt.
+- Câu hỏi thường gặp và biểu mẫu giao diện.
 
-## ✨ Tính Năng Nổi Bật (Giao Diện 5.0)
-
-- 🎨 **Thiết kế Glassmorphism & Modern Minimalist:** Giao diện trực quan, sang trọng, sử dụng Tailwind CSS qua CDN mang lại trải nghiệm mượt mà.
-- 📖 **Bài Viết Cốt Lõi:** Tích hợp đầy đủ nội dung về sứ mệnh, mục đích hoạt động và vai trò của Hội trong sự nghiệp giáo dục.
-- 🔍 **Tra Cứu & Đăng Ký Học Bổng:** Cho phép học sinh, sinh viên tra cứu trạng thái nhận học bổng hoặc đăng ký xét duyệt trực tuyến.
-- 🏛️ **Mô Hình Xã Hội Học Tập:** Giới thiệu chi tiết 4 mô hình trọng tâm: *Gia đình học tập, Dòng họ học tập, Cộng đồng học tập, Đơn vị học tập*.
-- 💳 **Quỹ Khuyến Học & Ủng Hộ:** Cung cấp thông tin tài khoản ngân hàng và biểu mẫu đóng góp cho các nhà hảo tâm.
-- 📱 **Tối Ưu Di Động Tuyệt Đối:** Hoạt động hoàn hảo trên các ứng dụng soạn thảo mã nguồn di động như **Acode** hoặc **Trebedit**.
-
----
-
-## 🛠️ Công Nghệ Sử Dụng
-
-- **HTML5 & Semantic Tags**
-- **Tailwind CSS (v3)** (thông qua CDN)
-- **FontAwesome 6.4.0** (Icons)
-- **JavaScript (Vanilla)** (Xử lý tương tác tab, tìm kiếm và form động)
-
----
-
-## 🚀 Hướng Dẫn Sử Dụng & Chạy Thử
-
-### 1. Chạy trên điện thoại (Acode / Trebedit)
-1. Tải ứng dụng **Acode** hoặc **Trebedit** trên Google Play / App Store.
-2. Tạo một file mới đặt tên là `index.html`.
-3. Sao chép toàn bộ mã nguồn của website dán vào file `index.html`.
-4. Sử dụng tính năng **Preview** (Xem trước) trong ứng dụng để trải nghiệm ngay lập tức.
-
-### 2. Triển khai lên GitHub Pages (Miễn phí)
-1. Tạo một Repository mới trên GitHub (Ví dụ: `hoi-khuyen-hoc-vn`).
-2. Tải file `index.html` lên repository.
-3. Vào phần **Settings** của repository -> Chọn mục **Pages**.
-4. Tại mục **Build and deployment**, phần Branch chọn `main` (hoặc `master`) và thư mục `/ (root)` -> Bấm **Save**.
-5. Sau vài phút, GitHub sẽ cung cấp một đường link trực tuyến để bạn truy cập vào website của mình.
-
----
-
-## 📂 Cấu Trúc Thư Mục
+## Cấu trúc dự án
 
 ```text
-hoi-khuyen-hoc/
-├── index.html       # Mã nguồn toàn bộ trang web (Giao diện 5.0)
-└── README.md        # Tài liệu giới thiệu dự án
+.
+├── index.html
+├── README.md
+└── .github/
+    └── workflows/
+        └── deploy.yml
+```
+
+## Chạy thử trên máy
+
+Có thể mở trực tiếp `index.html` bằng trình duyệt. Để có trải nghiệm ổn định hơn, chạy một máy chủ tĩnh cục bộ, ví dụ:
+
+```bash
+python -m http.server 8000
+```
+
+Sau đó mở `http://localhost:8000`.
+
+## Triển khai GitHub Pages
+
+1. Tạo repository trên GitHub.
+2. Đưa `index.html`, `README.md` và thư mục `.github/workflows/` lên nhánh `main`.
+3. Vào **Settings → Pages**.
+4. Trong **Build and deployment**, chọn **Source: GitHub Actions**.
+5. Push commit lên nhánh `main`. Workflow `deploy.yml` sẽ tự động build và deploy GitHub Pages.
+6. Xem tiến trình tại tab **Actions**. Khi workflow thành công, URL website sẽ xuất hiện trong **Settings → Pages**.
+
+### Lệnh Git mẫu
+
+```bash
+git init
+git add .
+git commit -m "Deploy Hội Khuyến Học MEGA ULTRA 7.0"
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+git push -u origin main
+```
+
+Thay `USERNAME` và `REPOSITORY` bằng thông tin repository thật của bạn.
+
+## Lưu ý quan trọng
+
+- Nội dung bài viết trong lịch cuối năm 2026 là nội dung biên tập minh họa, cần được kiểm duyệt và cập nhật dữ kiện trước khi công bố.
+- Các con số, hotline, email, thông tin tổ chức và nội dung giới thiệu có trong giao diện cần được chủ sở hữu website xác minh.
+- Tra cứu học bổng, đăng ký học bổng và biểu mẫu liên hệ hiện là giao diện demo; chưa kết nối máy chủ, cơ sở dữ liệu, xác thực người dùng hoặc dịch vụ gửi email.
+- Không nhập CCCD, dữ liệu học sinh hoặc thông tin cá nhân nhạy cảm vào bản demo.
+- Tailwind CSS, Font Awesome, Google Fonts và ảnh minh họa được tải từ CDN/dịch vụ bên ngoài; cần có kết nối Internet để hiển thị đầy đủ.
+- GitHub Pages chỉ lưu trữ website tĩnh. Muốn dùng đăng nhập, quản trị, lưu hồ sơ hoặc tra cứu dữ liệu thật cần bổ sung backend/API và các biện pháp bảo mật phù hợp.
+
+## Công nghệ
+
+- HTML5
+- Tailwind CSS CDN
+- Font Awesome
+- JavaScript (vanilla)
+- GitHub Actions
+- GitHub Pages
+
+## Giấy phép
+
+Chỉ định giấy phép phù hợp trước khi phân phối hoặc tái sử dụng nội dung, hình ảnh và thương hiệu trong dự án.

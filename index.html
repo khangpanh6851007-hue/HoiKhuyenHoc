@@ -3,9 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hội Khuyến Học Việt Nam - Xây Dựng Xã Hội Học Tập</title>
+    <title>Hội Khuyến Học Việt Nam | Cổng thông tin học tập</title>
+    <meta name="description" content="Cổng thông tin khuyến học, học bổng và xây dựng xã hội học tập Việt Nam.">
+    <meta name="theme-color" content="#047857">
+    <meta name="color-scheme" content="light dark">
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com">
+// Mega Ultra 7.0: local reading tools and article bookmarks.
+function getSaved(){try{return JSON.parse(localStorage.getItem('hk_saved_articles')||'[]')}catch(e){return []}}
+function setSaved(ids){try{localStorage.setItem('hk_saved_articles',JSON.stringify(ids))}catch(e){toast('Trình duyệt không cho phép lưu dữ liệu cục bộ.')}updateSavedCount()}
+function saveArticle(iso){const ids=getSaved();if(ids.includes(iso)){toast('Bài viết đã có trong danh sách lưu.');return;}ids.push(iso);setSaved(ids);toast('Đã lưu bài viết trên thiết bị này.');}
+function updateSavedCount(){const el=document.getElementById('saved-count');if(el)el.textContent=getSaved().length}
+function renderSaved(){
+ const panel=document.getElementById('saved-panel'),list=document.getElementById('saved-list');
+ const saved=articles.filter(a=>getSaved().includes(a.iso));
+ list.innerHTML=saved.length?saved.map(a=>`<div class="border-b pb-3 flex flex-wrap justify-between gap-2"><div><p class="font-bold">${a.title}</p><p class="text-xs text-slate-500">${a.date} · ${a.category}</p></div><button class="text-red-600 text-sm font-bold" onclick="removeSaved('${a.iso}')">Bỏ lưu</button></div>`).join(''):'<p class="text-slate-500">Bạn chưa lưu bài viết nào.</p>';
+ panel.classList.remove('hidden');
+}
+function removeSaved(iso){setSaved(getSaved().filter(x=>x!==iso));renderSaved()}
+document.getElementById('show-saved')?.addEventListener('click',renderSaved);
+document.getElementById('close-saved')?.addEventListener('click',()=>document.getElementById('saved-panel').classList.add('hidden'));
+document.getElementById('print-page')?.addEventListener('click',()=>window.print());
+document.getElementById('font-scale')?.addEventListener('input',e=>{document.documentElement.style.fontSize=e.target.value+'px';document.getElementById('font-scale-value').textContent=e.target.value+' px';});
+updateSavedCount();
+
+</script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -25,7 +47,26 @@
                 }
             }
         }
-    </script>
+    
+// Mega Ultra 7.0: local reading tools and article bookmarks.
+function getSaved(){try{return JSON.parse(localStorage.getItem('hk_saved_articles')||'[]')}catch(e){return []}}
+function setSaved(ids){try{localStorage.setItem('hk_saved_articles',JSON.stringify(ids))}catch(e){toast('Trình duyệt không cho phép lưu dữ liệu cục bộ.')}updateSavedCount()}
+function saveArticle(iso){const ids=getSaved();if(ids.includes(iso)){toast('Bài viết đã có trong danh sách lưu.');return;}ids.push(iso);setSaved(ids);toast('Đã lưu bài viết trên thiết bị này.');}
+function updateSavedCount(){const el=document.getElementById('saved-count');if(el)el.textContent=getSaved().length}
+function renderSaved(){
+ const panel=document.getElementById('saved-panel'),list=document.getElementById('saved-list');
+ const saved=articles.filter(a=>getSaved().includes(a.iso));
+ list.innerHTML=saved.length?saved.map(a=>`<div class="border-b pb-3 flex flex-wrap justify-between gap-2"><div><p class="font-bold">${a.title}</p><p class="text-xs text-slate-500">${a.date} · ${a.category}</p></div><button class="text-red-600 text-sm font-bold" onclick="removeSaved('${a.iso}')">Bỏ lưu</button></div>`).join(''):'<p class="text-slate-500">Bạn chưa lưu bài viết nào.</p>';
+ panel.classList.remove('hidden');
+}
+function removeSaved(iso){setSaved(getSaved().filter(x=>x!==iso));renderSaved()}
+document.getElementById('show-saved')?.addEventListener('click',renderSaved);
+document.getElementById('close-saved')?.addEventListener('click',()=>document.getElementById('saved-panel').classList.add('hidden'));
+document.getElementById('print-page')?.addEventListener('click',()=>window.print());
+document.getElementById('font-scale')?.addEventListener('input',e=>{document.documentElement.style.fontSize=e.target.value+'px';document.getElementById('font-scale-value').textContent=e.target.value+' px';});
+updateSavedCount();
+
+</script>
     <style>
         .hero-gradient {
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80');
@@ -38,6 +79,58 @@
             border: 1px solid rgba(255, 255, 255, 0.3);
         }
     </style>
+
+<style id="ultra-upgrade">
+:root{--hk-green:#047857;--hk-blue:#0369a1;--hk-gold:#d97706;--hk-bg:#f8fafc;--hk-text:#0f172a}
+html{scroll-padding-top:6rem;scroll-behavior:smooth}
+body{overflow-x:hidden}
+img{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.hero-gradient{background-image:linear-gradient(120deg,rgba(4,120,87,.96),rgba(3,105,161,.88)),url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2400&q=90');background-position:center;background-size:cover}
+.glass-card{box-shadow:0 12px 34px rgba(15,23,42,.12)}
+.ultra-shell{max-width:1600px;margin-inline:auto}
+.news-card{transition:transform .25s ease,box-shadow .25s ease}
+.news-card:hover{transform:translateY(-5px);box-shadow:0 22px 45px rgba(15,23,42,.13)}
+.news-card img{transition:transform .45s ease}
+.news-card:hover img{transform:scale(1.04)}
+.news-card .image-wrap{overflow:hidden}
+#reading-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#10b981,#0ea5e9,#f59e0b)}
+#back-to-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;display:none}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:100;transition:.25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.dark-mode{background:#0b1220!important;color:#e2e8f0!important}
+.dark-mode header,.dark-mode .bg-white,.dark-mode .bg-slate-50,.dark-mode .bg-slate-100{background:#111c2e!important;color:#e2e8f0!important}
+.dark-mode h1,.dark-mode h2,.dark-mode h3,.dark-mode .text-slate-900,.dark-mode .text-slate-800,.dark-mode .text-slate-700{color:#f1f5f9!important}
+.dark-mode p,.dark-mode .text-slate-600,.dark-mode .text-slate-500{color:#cbd5e1!important}
+.dark-mode input,.dark-mode textarea,.dark-mode select{background:#0f172a!important;color:#f8fafc!important;border-color:#475569!important}
+.article-modal{display:none}
+.article-modal.open{display:flex}
+@media(min-width:1600px){body{font-size:17px}.ultra-shell{max-width:1720px}}
+@media(max-width:640px){
+  .hero-gradient{padding-top:3.5rem;padding-bottom:3.5rem}
+  #scholarship .flex.gap-4{flex-direction:column}
+  #scholarship .tab-btn{padding-inline:.7rem;font-size:.9rem}
+  .mobile-actions{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="mega-v7-style">
+:root{--mega-shadow:0 18px 50px rgba(2,6,23,.10)}
+.mega-feature{border:1px solid rgba(148,163,184,.22);box-shadow:var(--mega-shadow);transition:transform .2s ease,box-shadow .2s ease}
+.mega-feature:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(2,6,23,.15)}
+.mega-chip{display:inline-flex;align-items:center;gap:.45rem;border:1px solid #cbd5e1;border-radius:999px;padding:.45rem .8rem;font-size:.8rem;font-weight:700}
+.dark-mode .mega-feature,.dark-mode .mega-panel{background:#111c2e!important;border-color:#334155!important}
+.dark-mode .mega-chip{border-color:#475569;color:#e2e8f0}
+#font-scale{accent-color:#059669}
+#faq details{background:white;border:1px solid #e2e8f0;border-radius:1rem;padding:1rem 1.2rem}
+#faq summary{cursor:pointer;font-weight:750}
+#faq details[open]{border-color:#10b981}
+@media print{header,#theme-toggle,#back-to-top,#reading-progress,#toast,.no-print,footer{display:none!important}body{background:white!important;color:black!important}.dark-mode{background:white!important;color:black!important}}
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
@@ -49,7 +142,7 @@
                 <span><i class="fas fa-envelope text-primary mr-1"></i> contact@hoikhuyenhoc.vn</span>
             </div>
             <div class="flex items-center gap-3">
-                <span class="bg-primary/20 text-primary px-2.5 py-0.5 rounded-full font-medium">Phiên bản 5.0</span>
+                <span class="bg-primary/20 text-primary px-2.5 py-0.5 rounded-full font-medium">Phiên bản 7.0 Mega Ultra</span>
                 <a href="#donate" class="hover:text-primary transition"><i class="fas fa-heart text-red-500 mr-1"></i> Ủng hộ quỹ</a>
             </div>
         </div>
@@ -288,6 +381,191 @@
                 <!-- Tab Register -->
                 <div id="tab-register" class="hidden space-y-4">
                     <form onsubmit="submitForm(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">Họ và tên học sinh/si
+
+                    </form>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-4">Lưu ý: biểu mẫu và tra cứu trên bản demo chỉ minh họa giao diện; chưa kết nối cơ sở dữ liệu hoặc hệ thống tiếp nhận hồ sơ chính thức.</p>
+        </div>
+    </section>
+
+    <!-- 10 editorial calendar articles -->
+    <section id="new-articles" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-primary font-bold uppercase tracking-wider text-sm bg-primary/10 px-3.5 py-1.5 rounded-full">Chuyên đề cuối năm 2026</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-4">10 bài viết khuyến học mới</h2>
+          <p class="text-slate-600 mt-3 max-w-2xl mx-auto">Lịch nội dung từ 24/11/2026 đến 31/12/2026. Đây là bài viết biên tập minh họa, cần được duyệt và cập nhật thông tin thực tế trước khi đăng chính thức.</p>
+        </div>
+        <div class="flex flex-col md:flex-row gap-3 mb-8">
+          <input id="news-search" type="search" placeholder="Tìm bài viết theo tiêu đề hoặc nội dung..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300">
+          <select id="news-category" class="px-4 py-3 rounded-xl border border-slate-300"><option value="all">Tất cả chủ đề</option><option>Học bổng</option><option>Gia đình học tập</option><option>Chuyển đổi số</option><option>Khuyến tài</option><option>Cộng đồng</option></select>
+          <select id="news-sort" class="px-4 py-3 rounded-xl border border-slate-300"><option value="newest">Mới nhất trước</option><option value="oldest">Cũ nhất trước</option></select>
+        </div>
+        <div id="new-article-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        <div class="flex justify-center mt-9"><button id="load-more" class="bg-primary hover:bg-emerald-700 text-white font-bold px-7 py-3 rounded-xl shadow-lg">Xem thêm bài viết</button></div>
+        <p id="news-empty" class="hidden text-center text-slate-500 py-8">Không tìm thấy bài viết phù hợp.</p>
+      </div>
+    </section>
+
+    <section id="about" class="py-16 bg-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-7 shadow-sm"><i class="fas fa-book-open text-3xl text-primary mb-4"></i><h3 class="font-bold text-xl mb-2">Học tập suốt đời</h3><p class="text-slate-600">Khuyến khích mỗi người chủ động học tập, cập nhật tri thức và phát triển năng lực ở mọi giai đoạn cuộc đời.</p></div>
+        <div class="bg-white rounded-2xl p-7 shadow-sm"><i class="fas fa-people-group text-3xl text-secondary mb-4"></i><h3 class="font-bold text-xl mb-2">Kết nối cộng đồng</h3><p class="text-slate-600">Lan tỏa các mô hình gia đình, dòng họ, cộng đồng và đơn vị học tập gắn với nhu cầu địa phương.</p></div>
+        <div class="bg-white rounded-2xl p-7 shadow-sm"><i class="fas fa-lightbulb text-3xl text-amber-500 mb-4"></i><h3 class="font-bold text-xl mb-2">Khuyến học – khuyến tài</h3><p class="text-slate-600">Tôn vinh tinh thần vượt khó, nuôi dưỡng tài năng và mở rộng cơ hội tiếp cận giáo dục.</p></div>
+      </div>
+    </section>
+
+    <section id="models" class="py-16 bg-white">
+      <div class="max-w-5xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-extrabold mb-4">Xây dựng xã hội học tập</h2>
+        <p class="text-slate-600 mb-8">Mỗi cá nhân, gia đình, dòng họ, cộng đồng và đơn vị đều có thể trở thành một môi trường học tập tích cực.</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-emerald-50 p-5"><i class="fas fa-house-user text-2xl text-primary"></i><p class="font-bold mt-2">Gia đình học tập</p></div>
+          <div class="rounded-2xl bg-sky-50 p-5"><i class="fas fa-users text-2xl text-secondary"></i><p class="font-bold mt-2">Dòng họ học tập</p></div>
+          <div class="rounded-2xl bg-amber-50 p-5"><i class="fas fa-city text-2xl text-amber-600"></i><p class="font-bold mt-2">Cộng đồng học tập</p></div>
+          <div class="rounded-2xl bg-indigo-50 p-5"><i class="fas fa-building text-2xl text-indigo-600"></i><p class="font-bold mt-2">Đơn vị học tập</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="py-16 bg-gradient-to-r from-emerald-700 to-sky-700 text-white">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <i class="fas fa-heart text-4xl text-amber-300 mb-4"></i>
+        <h2 class="text-3xl font-extrabold mb-3">Chung tay tiếp sức tri thức</h2>
+        <p class="text-emerald-50 mb-6">Thông tin tiếp nhận ủng hộ cần được xác minh qua kênh chính thức của đơn vị trước khi chuyển khoản hoặc đóng góp.</p>
+        <a href="#contact" class="inline-flex bg-white text-emerald-800 font-bold px-7 py-3 rounded-xl">Liên hệ để tìm hiểu</a>
+      </div>
+    </section>
+
+    <section id="contact" class="py-16 bg-slate-100">
+      <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-start">
+        <div><h2 class="text-3xl font-extrabold mb-3">Liên hệ</h2><p class="text-slate-600 mb-4">Vui lòng xác minh thông tin liên hệ chính thức trước khi gửi hồ sơ hoặc dữ liệu cá nhân.</p><p class="mb-2"><i class="fas fa-phone text-primary mr-2"></i> Hotline hiển thị trên trang: 1900 1568</p><p><i class="fas fa-envelope text-primary mr-2"></i> contact@hoikhuyenhoc.vn</p></div>
+        <form id="contact-form" class="bg-white rounded-2xl p-6 shadow-sm space-y-3">
+          <label class="block text-sm font-semibold" for="contact-name">Họ và tên</label><input id="contact-name" required class="w-full border rounded-xl p-3" placeholder="Nhập họ tên">
+          <label class="block text-sm font-semibold" for="contact-email">Email</label><input id="contact-email" type="email" required class="w-full border rounded-xl p-3" placeholder="email@example.com">
+          <label class="block text-sm font-semibold" for="contact-message">Nội dung</label><textarea id="contact-message" required rows="4" class="w-full border rounded-xl p-3" placeholder="Nội dung cần liên hệ"></textarea>
+          <button class="bg-primary text-white font-bold rounded-xl px-6 py-3" type="submit">Kiểm tra nội dung</button>
+          <p class="text-xs text-slate-500">Bản demo không gửi dữ liệu lên máy chủ.</p>
+        </form>
+      </div>
+    </section>
+
+
+    <section id="mega-tools" class="py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-primary font-bold uppercase tracking-wider text-sm">Trung tâm tiện ích 7.0</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Không gian học tập thông minh</h2>
+          <p class="text-slate-600 mt-3">Các công cụ hỗ trợ đọc, lưu nội dung và tổ chức hoạt động học tập ngay trên trình duyệt.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          <article class="mega-feature mega-panel bg-white rounded-2xl p-6"><i class="fas fa-bookmark text-3xl text-primary"></i><h3 class="font-extrabold text-lg mt-4">Bài viết đã lưu</h3><p class="text-sm text-slate-600 mt-2">Lưu bài viết yêu thích trên thiết bị để đọc lại.</p><p class="mt-4 font-bold"><span id="saved-count">0</span> bài đã lưu</p><button id="show-saved" class="text-primary font-bold mt-2">Xem danh sách →</button></article>
+          <article class="mega-feature mega-panel bg-white rounded-2xl p-6"><i class="fas fa-universal-access text-3xl text-secondary"></i><h3 class="font-extrabold text-lg mt-4">Trợ năng đọc</h3><p class="text-sm text-slate-600 mt-2">Điều chỉnh cỡ chữ và chế độ đọc dễ nhìn.</p><label class="block text-xs font-bold mt-4" for="font-scale">Cỡ chữ</label><input id="font-scale" class="w-full mt-2" type="range" min="15" max="21" value="16"><span id="font-scale-value" class="text-sm text-slate-500">16 px</span></article>
+          <article class="mega-feature mega-panel bg-white rounded-2xl p-6"><i class="fas fa-calendar-check text-3xl text-amber-500"></i><h3 class="font-extrabold text-lg mt-4">Lịch hoạt động</h3><p class="text-sm text-slate-600 mt-2">Gợi ý các mốc nội dung và hoạt động khuyến học cuối năm.</p><a href="#new-articles" class="inline-block text-primary font-bold mt-4">Xem lịch bài viết →</a></article>
+          <article class="mega-feature mega-panel bg-white rounded-2xl p-6"><i class="fas fa-print text-3xl text-indigo-600"></i><h3 class="font-extrabold text-lg mt-4">In / lưu PDF</h3><p class="text-sm text-slate-600 mt-2">Tạo bản in nội dung trang đang xem.</p><button id="print-page" class="text-primary font-bold mt-4">Mở chức năng in →</button></article>
+        </div>
+        <div id="saved-panel" class="hidden mega-panel bg-white rounded-2xl border p-6 mt-6">
+          <div class="flex justify-between items-center gap-3"><h3 class="font-extrabold text-xl">Danh sách bài viết đã lưu</h3><button id="close-saved" class="text-slate-500" aria-label="Đóng"><i class="fas fa-times"></i></button></div>
+          <div id="saved-list" class="mt-4 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="py-16 bg-white">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-9"><span class="text-primary font-bold uppercase text-sm">Hỗ trợ</span><h2 class="text-3xl font-extrabold mt-3">Câu hỏi thường gặp</h2></div>
+        <div class="space-y-3">
+          <details><summary>Làm thế nào để tìm bài viết?</summary><p class="text-slate-600 mt-3">Dùng ô tìm kiếm tại khu vực bài viết mới, sau đó lọc theo chủ đề hoặc sắp xếp theo ngày đăng.</p></details>
+          <details><summary>Tôi có thể lưu bài viết để đọc sau không?</summary><p class="text-slate-600 mt-3">Có. Chọn nút Lưu bài trên từng bài viết. Danh sách được lưu cục bộ trên trình duyệt của thiết bị.</p></details>
+          <details><summary>Tra cứu học bổng đã có dữ liệu thật chưa?</summary><p class="text-slate-600 mt-3">Chưa. Chức năng hiện tại là bản minh họa giao diện, cần kết nối máy chủ và cơ sở dữ liệu được đơn vị có thẩm quyền quản lý.</p></details>
+          <details><summary>Gửi biểu mẫu liên hệ có được chuyển đến Hội không?</summary><p class="text-slate-600 mt-3">Không. Bản demo chưa tích hợp dịch vụ gửi biểu mẫu. Không nhập thông tin cá nhân nhạy cảm vào phiên bản thử nghiệm.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-300 py-10">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-5">
+        <div><div class="font-extrabold text-white text-lg">HỘI KHUYẾN HỌC</div><p class="text-sm mt-2">Nâng cao dân trí – Đào tạo nhân lực – Xây dựng xã hội học tập</p></div>
+        <div class="text-sm"><p>© 2026 • Giao diện cổng thông tin khuyến học • Mega Ultra 7.0</p><p class="mt-1">Nội dung và số liệu cần được đơn vị quản trị xác thực trước khi công bố.</p></div>
+      </div>
+    </footer>
+
+    <div id="reading-progress" aria-hidden="true"></div>
+    <button id="back-to-top" aria-label="Lên đầu trang" class="bg-slate-900 text-white w-12 h-12 rounded-full shadow-xl"><i class="fas fa-arrow-up"></i></button>
+    <div id="toast" role="status" class="bg-slate-900 text-white rounded-xl px-5 py-3 shadow-xl"></div>
+    <button id="theme-toggle" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối" class="fixed z-50 right-4 top-24 bg-slate-900 text-white w-11 h-11 rounded-full shadow-lg"><i class="fas fa-moon"></i></button>
+
+<script>
+const articles = [
+ {date:'24/11/2026',iso:'2026-11-24',category:'Học bổng',title:'Học bổng tiếp sức học sinh vượt khó trong năm học mới',desc:'Gợi mở cách xây dựng chương trình học bổng minh bạch, đúng đối tượng và đồng hành lâu dài với học sinh có hoàn cảnh khó khăn.',img:'photo-1509062522246-3755977927d7'},
+ {date:'28/11/2026',iso:'2026-11-28',category:'Gia đình học tập',title:'Gia đình học tập bắt đầu từ thói quen đọc sách mỗi ngày',desc:'Những hoạt động nhỏ tại gia đình có thể nuôi dưỡng sự tò mò, tinh thần tự học và niềm vui khám phá tri thức.',img:'photo-1497631363535-4b5f3f6f7f7f'},
+ {date:'02/12/2026',iso:'2026-12-02',category:'Chuyển đổi số',title:'Kỹ năng số – hành trang học tập của mọi thế hệ',desc:'Gợi ý các kỹ năng tìm kiếm, đánh giá thông tin và sử dụng công nghệ an toàn trong học tập suốt đời.',img:'photo-1516321318423-f06f85e504b3'},
+ {date:'06/12/2026',iso:'2026-12-06',category:'Khuyến tài',title:'Phát hiện và bồi dưỡng tài năng từ môi trường học tập cộng đồng',desc:'Vai trò của gia đình, nhà trường và cộng đồng trong việc nhận diện năng lực, khích lệ đam mê và tạo cơ hội phát triển.',img:'photo-1427504494785-3a9ca7044f45'},
+ {date:'10/12/2026',iso:'2026-12-10',category:'Cộng đồng',title:'Thư viện cộng đồng – không gian chia sẻ tri thức',desc:'Một tủ sách được chăm sóc tốt có thể trở thành điểm hẹn học tập, giao lưu và kết nối các thế hệ trong khu dân cư.',img:'photo-1507842217343-583bb7270b66'},
+ {date:'14/12/2026',iso:'2026-12-14',category:'Gia đình học tập',title:'Ông bà, cha mẹ cùng con xây dựng văn hóa tự học',desc:'Chia sẻ phương pháp tạo lịch học linh hoạt, khuyến khích đặt câu hỏi và cùng nhau thực hành những điều đã học.',img:'photo-1503676260728-1c00da094a0b'},
+ {date:'18/12/2026',iso:'2026-12-18',category:'Chuyển đổi số',title:'Học trực tuyến an toàn và hiệu quả cho học sinh',desc:'Những nguyên tắc thiết thực về bảo vệ dữ liệu cá nhân, quản lý thời gian màn hình và chọn nguồn học liệu đáng tin cậy.',img:'photo-1516321318423-f06f85e504b3'},
+ {date:'22/12/2026',iso:'2026-12-22',category:'Khuyến tài',title:'Tôn vinh tinh thần tự học và những sáng kiến hữu ích',desc:'Ghi nhận nỗ lực học tập không ngừng, sáng kiến tại trường học và những đóng góp tích cực cho cộng đồng.',img:'photo-1529390079861-591de354faf5'},
+ {date:'27/12/2026',iso:'2026-12-27',category:'Cộng đồng',title:'Kết nối nguồn lực xã hội chăm lo học sinh khó khăn',desc:'Đề xuất cách phối hợp giữa các tổ chức, cá nhân và địa phương để hỗ trợ học sinh đúng nhu cầu, công khai và bền vững.',img:'photo-1523050854058-8df90110c9f1'},
+ {date:'31/12/2026',iso:'2026-12-31',category:'Gia đình học tập',title:'Nhìn lại hành trình học tập và đặt mục tiêu cho năm mới',desc:'Cùng gia đình và cộng đồng tổng kết điều đã học, ghi nhận tiến bộ và xây dựng kế hoạch học tập suốt đời cho năm tiếp theo.',img:'photo-1523240795612-9a054b0db644'}
+];
+let visibleCount=6;
+const grid=document.getElementById('new-article-grid');
+function renderArticles(){
+ const q=(document.getElementById('news-search')?.value||'').toLocaleLowerCase('vi');
+ const cat=document.getElementById('news-category')?.value||'all';
+ const sort=document.getElementById('news-sort')?.value||'newest';
+ let list=articles.filter(a=>(cat==='all'||a.category===cat)&&(`${a.title} ${a.desc} ${a.category}`.toLocaleLowerCase('vi').includes(q)));
+ list.sort((a,b)=>sort==='newest'?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
+ const shown=list.slice(0,visibleCount);
+ grid.innerHTML=shown.map((a,i)=>`<article class="news-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col"><div class="image-wrap h-48 bg-slate-200"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/${a.img}?auto=format&fit=crop&w=900&q=85" alt="Minh họa ${a.category}"></div><div class="p-6 flex-1 flex flex-col"><span class="text-xs font-bold text-emerald-700 uppercase">${a.category}</span><h3 class="font-extrabold text-xl text-slate-900 mt-3 mb-2">${a.title}</h3><p class="text-slate-600 text-sm leading-6 flex-1">${a.desc}</p><div class="mt-5 pt-4 border-t flex justify-between items-center text-xs text-slate-500"><time datetime="${a.iso}">${a.date}</time><div class="flex items-center gap-3"><button class="text-primary font-bold" onclick="shareArticle('${a.title.replace(/'/g,"\\'")}')">Chia sẻ <i class="fas fa-share-alt"></i></button><button class="text-emerald-700 font-bold" onclick="saveArticle('${a.iso}')" aria-label="Lưu bài viết">Lưu <i class="far fa-bookmark"></i></button></div></div></div></article>`).join('');
+ document.getElementById('news-empty').classList.toggle('hidden',shown.length!==0);
+ document.getElementById('load-more').classList.toggle('hidden',shown.length>=list.length);
+}
+['news-search','news-category','news-sort'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{visibleCount=6;renderArticles()}));
+document.getElementById('load-more').addEventListener('click',()=>{visibleCount+=4;renderArticles()});
+function shareArticle(title){if(navigator.share){navigator.share({title,text:'Bài viết khuyến học: '+title,url:location.href}).catch(()=>{});}else{navigator.clipboard?.writeText(title+' — '+location.href);toast('Đã sao chép tiêu đề bài viết.');}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+renderArticles();
+
+document.getElementById('menu-btn')?.addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
+document.querySelectorAll('#mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('hidden')));
+document.getElementById('theme-toggle').addEventListener('click',()=>{document.body.classList.toggle('dark-mode');const dark=document.body.classList.contains('dark-mode');document.getElementById('theme-toggle').innerHTML=dark?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';});
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('reading-progress').style.width=((h.scrollTop/(h.scrollHeight-h.clientHeight))*100||0)+'%';document.getElementById('back-to-top').style.display=h.scrollTop>500?'block':'none';});
+document.getElementById('back-to-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+function switchTab(tab){
+ document.getElementById('tab-lookup').classList.toggle('hidden',tab!=='lookup');
+ document.getElementById('tab-register').classList.toggle('hidden',tab!=='register');
+ document.querySelectorAll('.tab-btn').forEach((b,i)=>{const active=(tab==='lookup'?i===0:i===1);b.classList.toggle('text-primary',active);b.classList.toggle('border-b-2',active);b.classList.toggle('border-primary',active);b.classList.toggle('font-bold',active);});
+}
+function performSearch(){
+ const value=document.getElementById('search-input').value.trim();
+ const result=document.getElementById('search-result');
+ if(!value){result.textContent='Vui lòng nhập họ tên hoặc mã tra cứu.';return;}
+ result.textContent='Chức năng tra cứu hiện là bản minh họa và chưa kết nối dữ liệu xét duyệt. Vui lòng liên hệ đơn vị phụ trách để xác minh kết quả.';
+}
+document.querySelector('#tab-register form')?.addEventListener('submit',e=>{e.preventDefault();toast('Biểu mẫu demo chưa kết nối hệ thống tiếp nhận hồ sơ.');});
+document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();toast('Đã kiểm tra biểu mẫu. Bản demo không gửi dữ liệu đi.');e.target.reset();});
+
+// Mega Ultra 7.0: local reading tools and article bookmarks.
+function getSaved(){try{return JSON.parse(localStorage.getItem('hk_saved_articles')||'[]')}catch(e){return []}}
+function setSaved(ids){try{localStorage.setItem('hk_saved_articles',JSON.stringify(ids))}catch(e){toast('Trình duyệt không cho phép lưu dữ liệu cục bộ.')}updateSavedCount()}
+function saveArticle(iso){const ids=getSaved();if(ids.includes(iso)){toast('Bài viết đã có trong danh sách lưu.');return;}ids.push(iso);setSaved(ids);toast('Đã lưu bài viết trên thiết bị này.');}
+function updateSavedCount(){const el=document.getElementById('saved-count');if(el)el.textContent=getSaved().length}
+function renderSaved(){
+ const panel=document.getElementById('saved-panel'),list=document.getElementById('saved-list');
+ const saved=articles.filter(a=>getSaved().includes(a.iso));
+ list.innerHTML=saved.length?saved.map(a=>`<div class="border-b pb-3 flex flex-wrap justify-between gap-2"><div><p class="font-bold">${a.title}</p><p class="text-xs text-slate-500">${a.date} · ${a.category}</p></div><button class="text-red-600 text-sm font-bold" onclick="removeSaved('${a.iso}')">Bỏ lưu</button></div>`).join(''):'<p class="text-slate-500">Bạn chưa lưu bài viết nào.</p>';
+ panel.classList.remove('hidden');
+}
+function removeSaved(iso){setSaved(getSaved().filter(x=>x!==iso));renderSaved()}
+document.getElementById('show-saved')?.addEventListener('click',renderSaved);
+document.getElementById('close-saved')?.addEventListener('click',()=>document.getElementById('saved-panel').classList.add('hidden'));
+document.getElementById('print-page')?.addEventListener('click',()=>window.print());
+document.getElementById('font-scale')?.addEventListener('input',e=>{document.documentElement.style.fontSize=e.target.value+'px';document.getElementById('font-scale-value').textContent=e.target.value+' px';});
+updateSavedCount();
+
+</script>
+</body>
+</html>
